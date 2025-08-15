@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Abg. Wilson Alexander Ipiales - Soluciones Legales</title>
+    <link rel="manifest" href="/manifest.json" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/reactflow@11.11.3/dist/style.css">
+    <style>
+      :root {
+        --font-sans: 'Inter', sans-serif;
+        --font-serif: 'Playfair Display', serif;
+
+        /* Professional Color Palette */
+        /* Accent */
+        --accent-gold: #D4AF37;
+
+        /* Light Mode */
+        --bg-main-light: #FFFFFF;
+        --bg-secondary-light: #F6F6F6;
+        --text-main-light: #111111;
+        --text-secondary-light: #555555;
+        --border-soft-light: #E0E0E0;
+        --btn-primary-bg-light: #111111;
+        --btn-primary-text-light: #D4AF37;
+        --modal-bg-light: rgba(0, 0, 0, 0.6);
+        --calendar-available-light: #2ECC71;
+        --calendar-occupied-light: #E74C3C;
+        
+        /* Dark Mode */
+        --bg-main-dark: #0D0D0D;
+        --bg-secondary-dark: #1A1A1A;
+        --text-main-dark: #F9F9F9;
+        --text-secondary-dark: #BFBFBF;
+        --border-soft-dark: #333333;
+        --btn-primary-bg-dark: #D4AF37;
+        --btn-primary-text-dark: #0D0D0D;
+        --modal-bg-dark: rgba(255, 255, 255, 0.05);
+        --calendar-available-dark: #27AE60;
+        --calendar-occupied-dark: #C0392B;
+      }
+
+      html, body {
+        scroll-behavior: smooth;
+      }
+      
+      html:not(.dark) {
+        --background: var(--bg-main-light);
+        --foreground: var(--text-main-light);
+        --card: var(--bg-secondary-light);
+        --border: var(--border-soft-light);
+        --muted-foreground: var(--text-secondary-light);
+
+        --primary: var(--btn-primary-bg-light);
+        --primary-foreground: var(--btn-primary-text-light);
+        --accent-color: var(--accent-gold);
+        
+        --calendar-available: var(--calendar-available-light);
+        --calendar-occupied: var(--calendar-occupied-light);
+      }
+
+      html.dark {
+        --background: var(--bg-main-dark);
+        --foreground: var(--text-main-dark);
+        --card: var(--bg-secondary-dark);
+        --border: var(--border-soft-dark);
+        --muted-foreground: var(--text-secondary-dark);
+        
+        --primary: var(--btn-primary-bg-dark);
+        --primary-foreground: var(--btn-primary-text-dark);
+        --accent-color: var(--accent-gold);
+
+        --calendar-available: var(--calendar-available-dark);
+        --calendar-occupied: var(--calendar-occupied-dark);
+      }
+      
+      body {
+        font-family: var(--font-sans);
+        background-color: var(--background);
+        color: var(--foreground);
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+      h1, h2, h3, h4, h5, h6 {
+        font-family: var(--font-serif);
+      }
+      
+      .sidebar-scrollbar::-webkit-scrollbar {
+        width: 4px;
+      }
+      .sidebar-scrollbar::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      .sidebar-scrollbar::-webkit-scrollbar-thumb {
+        background: #4a5568;
+        border-radius: 10px;
+      }
+      .react-flow .react-flow__handle {
+        background: var(--primary);
+        border: 1px solid var(--background);
+        width: 10px;
+        height: 10px;
+      }
+      .react-flow .react-flow__edge-path {
+          stroke: var(--accent-color);
+          stroke-width: 2;
+      }
+      .dark .react-flow__node {
+        background: var(--card);
+        color: var(--foreground);
+        border-color: var(--border);
+      }
+      .dark .react-flow__minimap {
+          background-color: var(--card);
+      }
+      .dark .react-flow__controls button {
+        background-color: var(--card);
+        color: var(--foreground);
+        border-bottom-color: var(--border);
+      }
+       .dark .react-flow__controls button:hover {
+        background-color: rgba(255,255,255,0.1);
+      }
+      .dark .react-flow__background {
+        background-color: var(--background);
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react-dom/": "https://esm.sh/react-dom@^19.1.0/",
+    "react/": "https://esm.sh/react@^19.1.0/",
+    "react": "https://esm.sh/react@^19.1.0",
+    "@google/genai": "https://esm.sh/@google/genai@^1.9.0",
+    "framer-motion": "https://esm.sh/framer-motion@^11.3.1",
+    "reactflow": "https://esm.sh/reactflow@11.11.3",
+    "date-fns/": "https://esm.sh/date-fns@3.6.0/",
+    "recharts": "https://esm.sh/recharts@^2.12.7",
+    "date-fns": "https://esm.sh/date-fns@3.6.0",
+    "react-type-animation": "https://esm.sh/react-type-animation@^3.2.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div id="root" style="z-index: 1;"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>
